@@ -1,4 +1,10 @@
-<h1><%= @product.name %></h1>
 
-<%= link_to "Back", products_path %>
-<%= link_to "Edit", edit_product_path(@product) %>
+<div class="flex-col gap-4">
+
+<span class="text-lg font-bold"> Product Name: <%= @product.name %></span>
+<div class="flex gap-4 mt-4">
+  <%= link_to "Back", products_path, class: "btn-custom" %>
+  <%= link_to "Edit", edit_product_path(@product), class: "btn-custom" %>
+  <%= button_to "Delete", @product, method: :delete, class: "btn-custom", data: { turbo_confirm: "Are you sure?" }%>
+</div>
+</div>
